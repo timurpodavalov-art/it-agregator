@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>IT-Агрегатор возможностей</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        :root {
+            --bg: #f4f7fb;
+            --card-bg: #ffffff;
+            --text: #0f172a;
+            --text-secondary: #475569;
+            --border: #e2e8f0;
+            --shadow: 0 4px 20px rgba(0,0,0,0.05);
+            --primary: #4361ee;
+            --primary-dark: #1a1a2e;
+            --radius: 24px;
+            --transition: 0.3s ease;
+        }
+        [data-theme="dark"] {
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border: #334155;
+            --shadow: 0 4px 20px rgba(0,0,0,0.4);
+            --primary: #818cf8;
+            --primary-dark: #334155;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter',sans-serif; }
+        body { background:var(--bg); padding:20px; transition:background var(--transition); }
+        .container { max-width:1300px; margin:0 auto; }
+
+        .header {
+            display:flex; justify-content:space-between; align-items:center;
+            background:var(--card-bg); padding:16px 28px; border-radius:var(--radius);
+            box-shadow:var(--shadow); margin-bottom:28px; flex-wrap:wrap; gap:12px;
+            transition:background var(--transition);
+        }
+        .logo { font-size:24px; font-weight:800; color:var(--text); }
+        .logo span { color:var(--primary); }
+        .logo i { color:var(--primary); margin-right:8px; }
+        .header-actions { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+        .user-badge {
+            background:#eef2ff; padding:8px 18px; border-radius:40px; font-size:14px;
+            font-weight:600; color:var(--primary); display:flex; align-items:center; gap:6px;
+        }
+        .theme-toggle {
+            background:var(--border); border:none; border-radius:40px; padding:8px 16px;
+            font-size:18px; cursor:pointer; transition:0.2s; color:var(--text);
+        }
+        .theme-toggle:hover { transform:scale(1.05); }
+
+        .btn-edit-mode {
+            background:var(--primary); color:white; border:none;
+            border-radius:40px; padding:8px 20px; font-size:14px; font-weight:600;
+            cursor:pointer; transition:0.2s;
+        }
+        .btn-edit-mode:hover { transform:scale(1.05); opacity:0.9; }
+        .btn-edit-mode.active {
+            background:#f59e0b; color:#1a1a2e;
+        }
+        .btn-edit-mode.active:hover { background:#d97706; }
+
+        .hero {
+            background:linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color:white; padding:34px 44px; border-radius:30px; margin-bottom:32px;
+            display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;
+        }
+        .hero h1 { font-size:30px; font-weight:800; }
+        .hero p { opacity:0.75; font-size:17px; margin-top:4px; }
+        .hero .tag {
+            background:var(--primary); padding:8px 22px; border-radius:40px;
+            font-weight:600; font-size:14px; display:flex; align-items:center; gap:8px;
+        }
+
+        .stats {
+            display:flex; gap:20px; flex-wrap:wrap; margin-bottom:24px;
+        }
+        .stat-card {
+            background:var(--card-bg); padding:14px 22px; border-radius:16px;
+            box-shadow:var(--shadow); display:flex; align-items:center; gap:12px;
+            color:var(--text); transition:background var(--transition);
+            border:1px solid var(--border);
+        }
+        .stat-card i { font-size:22px; color:var(--primary); }
+        .stat-card span { font-weight:700; font-size:20px; }
+
+        .filters {
+            display:flex; gap:10px; flex-wrap:wrap; margin-bottom:28px;
+        }
+        .filter-btn {
+            background:var(--card-bg); border:2px solid var(--border); padding:10px 24px;
+            border-radius:60px; font-weight:600; font-size:14px; color:var(--text-secondary);
+            cursor:pointer; transition:0.2s; box-shadow:var(--shadow);
+        }
+        .filter-btn i { margin-right:6px; }
+        .filter-btn.active {
+            background:var(--primary-dark); color:white; border-color:var(--primary-dark);
+        }
+        .filter-btn:hover { transform:translateY(-2px); }
+
+        .grid {
+            display:grid; grid-template-columns:repeat(auto-fill, minmax(290px,1fr));
+            gap:24px; margin-bottom:20px;
+        }
+        .card {
+            background:var(--card-bg); border-radius:var(--radius); padding:22px;
+            border:1px solid var(--border); transition:0.3s; display:flex; flex-direction:column;
+            color:var(--text); cursor:pointer; position:relative;
+        }
+        .card:hover {
+            transform:translateY(-6px) scale(1.01);
+            box-shadow:0 20px 40px rgba(102,126,234,0.25);
+            border-color:var(--primary);
+        }
+        .card-badge {
+            display:inline-block; padding:4px 14px; border-radius:40px; font-size:11px;
+            font-weight:700; text-transform:uppercase; align-self:flex-start; margin-bottom:10px;
+        }
+        .card-badge.hack { background:#fee2e2; color:#dc2626; }
+        .card-badge.study { background:#dbeafe; color:#2563eb; }
+        .card-badge.school { background:#fef3c7; color:#d97706; }
+
+        .card h3 { font-size:18px; margin-bottom:4px; }
+        .card .org { font-size:14px; color:var(--text-secondary); margin-bottom:10px; }
+        .card .meta {
+            display:flex; gap:14px; font-size:13px; color:var(--text-secondary);
+            margin:6px 0 12px 0; flex-wrap:wrap;
+        }
+        .card .deadline {
+            display:flex; align-items:center; gap:8px; font-size:14px;
+            background:var(--bg); padding:8px 12px; border-radius:12px; margin-top:auto;
+            font-weight:600; color:var(--text);
+        }
+        .card .deadline i { color:#ef4444; }
+        .card .btn-link {
+            margin-top:12px; background:var(--primary-dark); color:white; border:none;
+            padding:12px; border-radius:16px; font-weight:600; cursor:pointer;
+            text-align:center; text-decoration:none; transition:0.2s; flex:1;
+        }
+        .card .btn-link:hover { background:var(--primary); }
+        .card .btn-delete, .card .btn-edit {
+            margin-top:12px; color:white; border:none;
+            padding:12px; border-radius:16px; font-weight:600; cursor:pointer;
+            transition:0.2s; width:50px; font-size:18px;
+        }
+        .card .btn-delete { background:#ef4444; }
+        .card .btn-delete:hover { background:#dc2626; transform:scale(1.05); }
+        .card .btn-edit { background:#f59e0b; }
+        .card .btn-edit:hover { background:#d97706; transform:scale(1.05); }
+        .card .urgent-badge {
+            background:#ff4757; color:white; font-size:11px; padding:2px 12px;
+            border-radius:40px; margin-left:10px;
+        }
+        .card.hidden { display:none; }
+
+        .edit-mode .card {
+            border-color: #f59e0b;
+            border-width: 2px;
+        }
+        .edit-mode .card:hover {
+            box-shadow:0 20px 40px rgba(245,158,11,0.3);
+        }
+
+        .edit-indicator {
+            background:#f59e0b; color:#1a1a2e; padding:4px 16px; border-radius:40px;
+            font-weight:700; font-size:13px; display:inline-flex; align-items:center; gap:6px;
+        }
+
+        .modal-overlay {
+            display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5);
+            backdrop-filter:blur(4px); z-index:2000; justify-content:center; align-items:center;
+        }
+        .modal-overlay.active { display:flex; }
+        .modal {
+            background:var(--card-bg); max-width:500px; width:90%; padding:30px;
+            border-radius:28px; box-shadow:0 30px 60px rgba(0,0,0,0.4);
+            position:relative; color:var(--text); max-height:90vh; overflow-y:auto;
+        }
+        .modal-close {
+            position:absolute; top:14px; right:20px; font-size:28px; cursor:pointer;
+            color:var(--text-secondary); background:none; border:none;
+        }
+        .modal h2 { margin-bottom:10px; }
+        .modal .detail-row { display:flex; gap:20px; font-size:14px; color:var(--text-secondary); margin:8px 0; }
+        .modal input, .modal textarea {
+            width:100%; padding:10px; margin:8px 0; border-radius:12px;
+            border:1px solid var(--border); background:var(--bg); color:var(--text);
+            font-size:14px;
+        }
+        .modal .btn-save {
+            background:var(--primary); color:white; border:none;
+            padding:12px; border-radius:16px; font-weight:600; cursor:pointer;
+            width:100%; transition:0.2s;
+        }
+        .modal .btn-save:hover { opacity:0.9; transform:scale(1.02); }
+
+        /* Стили для приветственной модалки */
+        .welcome-modal .modal {
+            max-width: 420px;
+            text-align: center;
+        }
+        .welcome-modal .modal h2 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        .welcome-modal .modal .subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .welcome-modal input {
+            width:100%; padding:12px 16px; border-radius:14px;
+            border:2px solid var(--border); background:var(--bg); color:var(--text);
+            font-size:16px; margin:8px 0 16px; transition:0.2s;
+        }
+        .welcome-modal input:focus {
+            outline:none; border-color:var(--primary); box-shadow:0 0 0 4px rgba(67,97,238,0.15);
+        }
+        .welcome-modal .btn-start {
+            background:var(--primary); color:white; border:none;
+            padding:14px; border-radius:16px; font-weight:700; font-size:16px;
+            cursor:pointer; width:100%; transition:0.2s;
+        }
+        .welcome-modal .btn-start:hover { opacity:0.9; transform:scale(1.02); }
+
+        .footer { margin-top:40px; text-align:center; color:var(--text-secondary); font-size:14px; }
+
+        @media (max-width:600px) {
+            .hero h1 { font-size:22px; }
+            .hero { padding:24px; }
+            .header { flex-direction:column; align-items:stretch; }
+            .header-actions { justify-content:space-between; }
+            .filters .filter-btn { padding:8px 16px; font-size:12px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ШАПКА -->
+    <header class="header">
+        <div class="logo"><i class="fas fa-terminal"></i> IT<span>Навигатор</span></div>
+        <div class="header-actions">
+	    <button class="theme-toggle" onclick="showParserPanel()" style="background:#8b5cf6;color:#fff;">
+    		<i class="fas fa-robot"></i> Парсеры
+	    </button>	
+            <span class="user-badge" id="userBadge"><i class="fas fa-user-graduate"></i> <span id="userNameDisplay">Студент • 3 курс</span></span>
+            <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+            <button class="btn-edit-mode" id="editModeBtn"><i class="fas fa-pen"></i> Редактировать</button>
+            <button class="theme-toggle" id="addEventBtn" style="background:#4361ee;color:#fff;"><i class="fas fa-plus"></i> Добавить</button>
+            <button class="theme-toggle" id="changeNameBtn" style="background:#64748b;color:#fff;font-size:13px;padding:8px 14px;">
+                <i class="fas fa-user-edit"></i> Сменить имя
+            </button>
+        </div>
+    </header>
+
+    <!-- БАННЕР -->
+    <section class="hero">
+        <div>
+            <h1 id="greetingText">🚀 Твой агрегатор возможностей</h1>
+            <p id="greetingSubtext">Хакатоны, стажировки, конкурсы — всё в одном окне</p>
+        </div>
+        <div class="tag"><i class="far fa-clock"></i> Ближайший: <span id="nearestDeadline">—</span></div>
+    </section>
+
+    <!-- СТАТИСТИКА -->
+    <div class="stats">
+        <div class="stat-card"><i class="fas fa-calendar-alt"></i> Всего: <span id="totalCount">0</span></div>
+        <div class="stat-card"><i class="fas fa-hourglass-half"></i> Срочных: <span id="urgentCount">0</span></div>
+        <div class="stat-card"><i class="fas fa-check-circle"></i> Показано: <span id="visibleCount">0</span></div>
+    </div>
+
+    <!-- ФИЛЬТРЫ -->
+    <div class="filters" id="filterGroup">
+	<!-- ПАНЕЛЬ ПАРСЕРОВ -->
+	<div id="parserPanel" style="display:none; background:var(--card-bg); border-radius:var(--radius); padding:20px; border:1px solid var(--border); margin-bottom:28px; 	transition:background var(--transition);">
+  	  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
+      	  <h3 style="color:var(--text);"><i class="fas fa-robot" style="color:var(--primary);"></i> Управление парсерами</h3>
+       	 <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        	    <button class="btn btn-success" onclick="runAllParsers()" style="padding:8px 16px;background:#22c55e;color:#fff;border:none;border-radius:40px;cursor:pointer;font-	weight:600;display:inline-flex;align-items:center;gap:6px;">
+          	      <i class="fas fa-play"></i> Запустить все
+      	      </button>
+     	       <button class="btn btn-warning" onclick="clearParserLogs()" style="padding:8px 16px;background:#f59e0b;color:#1a1a2e;border:none;border-radius:40px;cursor:pointer;font-	weight:600;display:inline-flex;align-items:center;gap:6px;">
+           	     <i class="fas fa-eraser"></i> Очистить лог
+          	  </button>
+           	 <button class="btn btn-outline" onclick="document.getElementById('parserPanel').style.display='none'" style="padding:8px 16px;background:transparent;border:2px solid var(--border);color:var(--text);border-radius:40px;cursor:pointer;font-weight:600;">
+         	       <i class="fas fa-times"></i> Закрыть
+       	     </button>
+      	  </div>
+   	 </div>
+    
+    	<div id="parserGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px,1fr)); gap:16px; margin-bottom:16px;"></div>
+    
+   	 <div id="logArea" style="background:var(--bg); border-radius:12px; padding:14px; max-height:150px; overflow-y:auto; font-family:monospace; font-size:13px; color:var(--text-	secondary);
+ 	border:1px solid var(--border); white-space:pre-wrap; line-height:1.6;">
+      	  <span class="log-info">📋 Лог парсера готов к работе...</span>
+    	</div>
+	</div>
+
+	<!-- Функция показа панели -->
+	<script>
+	function showParserPanel() {
+ 	   const panel = document.getElementById('parserPanel');
+ 	   if (panel.style.display === 'none') {
+    	    panel.style.display = 'block';
+      	  renderParsersUI();
+     	   // Обновляем логи
+      	  const logArea = document.getElementById('logArea');
+      	  if (logArea && logArea.children.length === 1) {
+       	     addParserLog('📋 Панель парсеров открыта', 'info');
+      	  }
+   	 } else {
+     	   panel.style.display = 'none';
+   	 }
+	}
+	</script>
+        <button class="filter-btn active" data-filter="all"><i class="fas fa-th-list"></i> Все</button>
+        <button class="filter-btn" data-filter="hackathon"><i class="fas fa-code"></i> Хакатоны</button>
+        <button class="filter-btn" data-filter="student"><i class="fas fa-user-graduate"></i> Студентам</button>
+        <button class="filter-btn" data-filter="school"><i class="fas fa-school"></i> Школьникам</button>
+        <button class="filter-btn" data-filter="online"><i class="fas fa-wifi"></i> Онлайн</button>
+        <button class="filter-btn" data-filter="offline"><i class="fas fa-map-marker-alt"></i> Офлайн</button>
+    </div>
+
+    <!-- СЕТКА КАРТОЧЕК -->
+    <div class="grid" id="eventGrid"></div>
+
+    <div class="footer">⚡ Агрегатор от команды №5 • Данные обновляются в реальном времени</div>
+</div>
+
+<!-- ПРИВЕТСТВЕННАЯ МОДАЛКА -->
+<div class="modal-overlay welcome-modal" id="welcomeModal">
+    <div class="modal">
+        <h2>👋 Добро пожаловать!</h2>
+        <p class="subtitle">Чтобы персонализировать опыт, введите ваше имя</p>
+        <input type="text" id="userNameInput" placeholder="Введите ваше имя..." maxlength="30" autofocus />
+        <button class="btn-start" id="startBtn"><i class="fas fa-rocket"></i> Начать!</button>
+        <p style="margin-top:12px;font-size:12px;color:var(--text-secondary);">Вы сможете изменить имя позже</p>
+    </div>
+</div>
+
+<!-- МОДАЛКА ПРОСМОТРА -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modalContent">
+        <button class="modal-close" id="modalClose">&times;</button>
+        <h2 id="modalTitle">Заголовок</h2>
+        <p id="modalOrg" style="color:var(--text-secondary);">Организатор</p>
+        <div class="detail-row"><span id="modalFormat"><i class="fas fa-wifi"></i> Онлайн</span><span id="modalPrize"><i class="fas fa-trophy"></i> Приз</span></div>
+        <div class="detail-row"><span id="modalDeadline"><i class="fas fa-hourglass-end"></i> Дедлайн</span></div>
+        <p id="modalDesc" style="margin:16px 0;color:var(--text-secondary);">Описание</p>
+        <a id="modalLink" href="#" target="_blank" class="btn-link" style="display:inline-block;width:100%;">Перейти к событию →</a>
+    </div>
+</div>
+
+<!-- МОДАЛКА РЕДАКТИРОВАНИЯ -->
+<div class="modal-overlay" id="editModalOverlay">
+    <div class="modal" id="editModalContent">
+        <button class="modal-close" id="editModalClose">&times;</button>
+        <h2>✎ Редактировать событие</h2>
+        <input type="text" id="editTitle" placeholder="Название" />
+        <input type="text" id="editOrg" placeholder="Организатор" />
+        <input type="text" id="editFormat" placeholder="Формат (Онлайн / Офлайн)" />
+        <input type="text" id="editPrize" placeholder="Приз" />
+        <input type="date" id="editDeadline" />
+        <textarea id="editDesc" rows="3" placeholder="Описание"></textarea>
+        <input type="text" id="editLink" placeholder="Ссылка" />
+        <button class="btn-save" id="saveEditBtn">💾 Сохранить изменения</button>
+    </div>
+</div>
+
+<!-- КНОПКА НАВЕРХ -->
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})" style="position:fixed;bottom:30px;right:30px;background:#667eea;color:#fff;border:none;border-radius:50px;padding:14px 20px;font-size:22px;cursor:pointer;box-shadow:0 10px 30px rgba(102,126,234,0.5);z-index:999;">⬆</button>
+
+<script>
+// ============================================================
+// СИСТЕМА ПАРСЕРОВ (вставьте это в начало вашего script)
+// ============================================================
+
+// 1. Конфигурация парсеров
+const PARSERS = [
+    {
+        id: 'hackathonRu',
+        name: 'Хакатоны России',
+        icon: 'fa-code',
+        description: 'Сбор данных с крупнейших хакатонов РФ',
+        enabled: true,
+        status: 'inactive',
+        lastRun: null,
+        itemsFound: 0,
+        // Функция-парсер (имитация сбора данных)
+        parse: function() {
+            return generateMockEvents('hackathon', 3);
+        }
+    },
+    {
+        id: 'studentCompetitions',
+        name: 'Конкурсы для студентов',
+        icon: 'fa-user-graduate',
+        description: 'Стипендии, гранты, стажировки',
+        enabled: true,
+        status: 'inactive',
+        lastRun: null,
+        itemsFound: 0,
+        parse: function() {
+            return generateMockEvents('student', 2);
+        }
+    },
+    {
+        id: 'schoolOlympiads',
+        name: 'Олимпиады для школьников',
+        icon: 'fa-school',
+        description: 'ИТ-олимпиады и конкурсы',
+        enabled: true,
+        status: 'inactive',
+        lastRun: null,
+        itemsFound: 0,
+        parse: function() {
+            return generateMockEvents('school', 2);
+        }
+    },
+    {
+        id: 'itAccelerators',
+        name: 'Акселераторы и инкубаторы',
+        icon: 'fa-rocket',
+        description: 'Стартап-программы и гранты',
+        enabled: true,
+        status: 'inactive',
+        lastRun: null,
+        itemsFound: 0,
+        parse: function() {
+            return generateMockEvents('accelerator', 2);
+        }
+    },
+    {
+        id: 'telegramChannels',
+        name: 'Telegram-каналы',
+        icon: 'fa-telegram',
+        description: 'Сбор из IT-каналов и чатов',
+        enabled: true,
+        status: 'inactive',
+        lastRun: null,
+        itemsFound: 0,
+        parse: function() {
+            return generateMockEvents('telegram', 3);
+        }
+    }
+];
+
+// 2. Генератор мок-данных (для демонстрации)
+function generateMockEvents(type, count = 2) {
+    const events = [];
+    const templates = {
+        hackathon: {
+            titles: ['AI Challenge 2026', 'Data Science Cup', 'Cyber Security Hack', 'Mobile App Battle', 'Blockchain Hack'],
+            orgs: ['VK', 'Яндекс', 'Сбер', 'Т-Банк', 'Ozon'],
+            badge: 'hackathon',
+            badgeLabel: '🔥 Хакатон',
+            categories: ['hackathon', 'student', 'online']
+        },
+        student: {
+            titles: ['Стажировка в VK', 'Грант от Яндекс', 'Стипендия Сбера', 'Программа Google', 'Акселератор ФРИИ'],
+            orgs: ['Фонд "Талант"', 'Минцифры', 'VK', 'Яндекс', 'Сбер'],
+            badge: 'study',
+            badgeLabel: '📚 Обучение',
+            categories: ['student', 'online']
+        },
+        school: {
+            titles: ['Олимпиада по ИИ', 'IT-марафон', 'Робототехника', 'Программирование C++', 'Web-дизайн'],
+            orgs: ['Минпросвещения', 'Сириус', 'Кружковое движение', 'IT-куб'],
+            badge: 'school',
+            badgeLabel: '🏫 Школьникам',
+            categories: ['school', 'offline']
+        },
+        accelerator: {
+            titles: ['Стартап-тур', 'Грант на проект', 'Инкубатор', 'Pre-акселератор', 'Корпоративный акселератор'],
+            orgs: ['ФРИИ', 'Сколково', 'GenerationS', 'Акселератор ВТБ'],
+            badge: 'study',
+            badgeLabel: '🚀 Акселератор',
+            categories: ['student', 'offline']
+        },
+        telegram: {
+            titles: ['IT-новости', 'Вакансии', 'Стажировки', 'Митапы', 'Вебинары'],
+            orgs: ['IT-каналы', 'DevOps Community', 'Frontend Club', 'Data Science Digest'],
+            badge: 'study',
+            badgeLabel: '💬 Митап',
+            categories: ['student', 'online']
+        }
+    };
+
+    const template = templates[type] || templates.student;
+    const usedTitles = new Set();
+
+    for (let i = 0; i < count; i++) {
+        let title = template.titles[Math.floor(Math.random() * template.titles.length)];
+        let counter = 1;
+        while (usedTitles.has(title + counter) && counter < 10) counter++;
+        const finalTitle = usedTitles.has(title) ? title + ' ' + counter : title;
+        usedTitles.add(finalTitle);
+
+        const now = new Date();
+        const daysAhead = Math.floor(Math.random() * 60) + 5;
+        const deadline = new Date(now);
+        deadline.setDate(deadline.getDate() + daysAhead);
+
+        const formats = ['Онлайн', 'Офлайн', 'Онлайн', 'Офлайн', 'Онлайн'];
+        const prizes = ['500 000 ₽', 'Грант', 'Путёвка', 'Стажировка', 'Приз 100 000 ₽'];
+
+        events.push({
+            id: Date.now() + i + Math.random() * 1000,
+            title: finalTitle,
+            org: template.orgs[Math.floor(Math.random() * template.orgs.length)],
+            badge: template.badge,
+            badgeLabel: template.badgeLabel,
+            format: formats[Math.floor(Math.random() * formats.length)],
+            prize: prizes[Math.floor(Math.random() * prizes.length)],
+            deadline: deadline.toISOString().split('T')[0],
+            categories: template.categories,
+            desc: `Событие собрано парсером "${type}". Участвуйте!`,
+            link: '#',
+            parsedBy: type,
+            parsedAt: new Date().toISOString()
+        });
+    }
+    return events;
+}
+
+// 3. Функции управления парсерами
+function loadParsersState() {
+    const saved = localStorage.getItem('parsersState');
+    if (saved) {
+        try {
+            const state = JSON.parse(saved);
+            PARSERS.forEach(p => {
+                if (state[p.id]) {
+                    p.status = state[p.id].status || 'inactive';
+                    p.lastRun = state[p.id].lastRun || null;
+                    p.itemsFound = state[p.id].itemsFound || 0;
+                }
+            });
+        } catch (e) {}
+    }
+}
+loadParsersState();
+
+function saveParsersState() {
+    const state = {};
+    PARSERS.forEach(p => {
+        state[p.id] = { status: p.status, lastRun: p.lastRun, itemsFound: p.itemsFound };
+    });
+    localStorage.setItem('parsersState', JSON.stringify(state));
+}
+
+function addParserLog(message, type = 'info') {
+    // Проверяем есть ли лог-область
+    const logArea = document.getElementById('logArea');
+    if (!logArea) {
+        console.log(`[${type}] ${message}`);
+        return;
+    }
+    const colors = { info: 'log-info', success: 'log-success', error: 'log-error', warning: 'log-warning' };
+    const time = new Date().toLocaleTimeString();
+    const entry = document.createElement('div');
+    entry.innerHTML = `<span style="color:var(--text-secondary);">[${time}]</span> <span class="${colors[type] || 'log-info'}">${message}</span>`;
+    logArea.appendChild(entry);
+    logArea.scrollTop = logArea.scrollHeight;
+    while (logArea.children.length > 100) {
+        logArea.removeChild(logArea.firstChild);
+    }
+}
+
+function runParser(parserId) {
+    return new Promise((resolve) => {
+        const parser = PARSERS.find(p => p.id === parserId);
+        if (!parser) {
+            addParserLog(`❌ Парсер "${parserId}" не найден`, 'error');
+            resolve({ success: false, message: 'Парсер не найден' });
+            return;
+        }
+        if (!parser.enabled) {
+            addParserLog(`⏸️ Парсер "${parser.name}" отключен`, 'warning');
+            resolve({ success: false, message: 'Отключен' });
+            return;
+        }
+
+        parser.status = 'running';
+        saveParsersState();
+        if (window.renderParsersUI) window.renderParsersUI();
+
+        addParserLog(`🔄 Запуск парсера "${parser.name}"...`, 'info');
+
+        // Имитация задержки сбора данных
+        const delay = Math.floor(Math.random() * 1500) + 500;
+        setTimeout(() => {
+            try {
+                const newEvents = parser.parse();
+                let added = 0;
+                newEvents.forEach(ev => {
+                    const exists = events.some(e => e.title === ev.title && e.org === ev.org);
+                    if (!exists) {
+                        events.push(ev);
+                        added++;
+                    }
+                });
+
+                parser.status = 'active';
+                parser.lastRun = new Date().toISOString();
+                parser.itemsFound += added;
+                saveParsersState();
+                saveEvents();
+
+                addParserLog(`✅ Парсер "${parser.name}" завершён: добавлено ${added} событий`, 'success');
+                if (window.renderParsersUI) window.renderParsersUI();
+                if (window.renderCards) {
+                    const activeFilter = document.querySelector('.filter-btn.active');
+                    window.renderCards(activeFilter ? activeFilter.dataset.filter : 'all');
+                }
+                if (window.renderRecentEvents) window.renderRecentEvents(events);
+                if (window.updateStats) window.updateStats();
+
+                resolve({ success: true, added, total: parser.itemsFound });
+            } catch (error) {
+                parser.status = 'inactive';
+                saveParsersState();
+                addParserLog(`❌ Ошибка парсера "${parser.name}": ${error.message}`, 'error');
+                resolve({ success: false, error: error.message });
+            }
+        }, delay);
+    });
+}
+
+async function runAllParsers() {
+    addParserLog('🚀 Запуск всех парсеров...', 'info');
+    const results = [];
+    for (const parser of PARSERS) {
+        if (parser.enabled) {
+            const result = await runParser(parser.id);
+            results.push(result);
+        }
+    }
+    const total = results.reduce((sum, r) => sum + (r.added || 0), 0);
+    addParserLog(`🏁 Все парсеры завершили работу. Добавлено: ${total} событий`, 'success');
+    return results;
+}
+
+function getParserStatus(parserId) {
+    const parser = PARSERS.find(p => p.id === parserId);
+    return parser || null;
+}
+
+function getAllParsersWithStatus() {
+    return PARSERS.map(p => ({ ...p }));
+}
+
+function toggleParser(id) {
+    const parser = PARSERS.find(p => p.id === id);
+    if (parser) {
+        parser.enabled = !parser.enabled;
+        if (!parser.enabled) {
+            parser.status = 'inactive';
+            addParserLog(`⏸️ Парсер "${parser.name}" отключен`, 'warning');
+        } else {
+            addParserLog(`▶️ Парсер "${parser.name}" включен`, 'info');
+        }
+        saveParsersState();
+        if (window.renderParsersUI) window.renderParsersUI();
+        if (window.updateStats) window.updateStats();
+    }
+}
+
+function clearParserLogs() {
+    const logArea = document.getElementById('logArea');
+    if (logArea) {
+        logArea.innerHTML = '';
+        addParserLog('🧹 Лог очищен', 'info');
+    }
+}
+
+// Объявляем функции глобально для доступа из HTML
+window.runParser = runParser;
+window.runAllParsers = runAllParsers;
+window.toggleParser = toggleParser;
+window.clearParserLogs = clearParserLogs;
+window.getParsers = getAllParsersWithStatus;
+
+// ============================================================
+// UI для отображения парсеров
+// ============================================================
+
+function renderParsersUI() {
+    const grid = document.getElementById('parserGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    
+    const parsers = getAllParsersWithStatus();
+    parsers.forEach(p => {
+        const card = document.createElement('div');
+        card.style.cssText = `
+            background:var(--bg); border-radius:16px; padding:14px;
+            border:1px solid var(--border); transition:0.2s;
+        `;
+        
+        const statusMap = {
+            active: '<span style="display:inline-block;padding:2px 12px;border-radius:40px;font-size:12px;font-weight:600;background:#dcfce7;color:#166534;">✅ Активен</span>',
+            inactive: '<span style="display:inline-block;padding:2px 12px;border-radius:40px;font-size:12px;font-weight:600;background:#fee2e2;color:#991b1b;">⏸ Остановлен</span>',
+            running: '<span style="display:inline-block;padding:2px 12px;border-radius:40px;font-size:12px;font-weight:600;background:#fef3c7;color:#92400e;animation:pulse 1s infinite;">🔄 Выполняется...</span>'
+        };
+        
+        const lastRunStr = p.lastRun ? new Date(p.lastRun).toLocaleString() : '—';
+        
+        card.innerHTML = `
+            <div style="font-weight:700;font-size:15px;color:var(--text);">
+                <i class="fas ${p.icon || 'fa-cog'}"></i> ${p.name}
+            </div>
+            <div style="margin-top:4px;">${statusMap[p.status] || statusMap.inactive}</div>
+            <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;">${p.description}</div>
+            <div style="font-size:13px;color:var(--text-secondary);margin-top:2px;"><i class="fas fa-calendar"></i> Последний запуск: ${lastRunStr}</div>
+            <div style="font-size:13px;color:var(--text-secondary);margin-top:2px;"><i class="fas fa-list"></i> Найдено: ${p.itemsFound}</div>
+            <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
+                <button onclick="runParser('${p.id}')" style="padding:4px 12px;font-size:12px;background:var(--primary);color:#fff;border:none;border-radius:40px;cursor:pointer;font-weight:600;" ${p.status === 'running' ? 'disabled' : ''}>
+                    <i class="fas fa-play"></i> Запустить
+                </button>
+                <button onclick="toggleParser('${p.id}')" style="padding:4px 12px;font-size:12px;background:transparent;border:2px solid var(--border);color:var(--text);border-radius:40px;cursor:pointer;font-weight:600;">
+                    ${p.enabled ? '<i class="fas fa-pause"></i> Выкл' : '<i class="fas fa-play"></i> Вкл'}
+                </button>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+// Добавляем стиль для анимации
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.5; }
+    }
+    .log-success { color: #22c55e; }
+    .log-error { color: #ef4444; }
+    .log-warning { color: #f59e0b; }
+    .log-info { color: #4361ee; }
+`;
+document.head.appendChild(style);
+
+// Обновляем renderCards чтобы сохранить совместимость
+const originalRenderCards = window.renderCards;
+window.renderCards = function(filter) {
+    if (originalRenderCards) originalRenderCards(filter);
+    // Обновляем статистику
+    if (window.updateStats) window.updateStats();
+};
+
+// Добавляем обновление статистики
+if (typeof updateStats === 'function') {
+    const originalUpdateStats = updateStats;
+    window.updateStats = function() {
+        if (originalUpdateStats) originalUpdateStats();
+        // Обновляем парсеры если панель открыта
+        const panel = document.getElementById('parserPanel');
+        if (panel && panel.style.display !== 'none') {
+            renderParsersUI();
+        }
+    };
+}
+// ============================================================
+// 1. ДАННЫЕ (с сохранением в localStorage)
+// ============================================================
+
+function loadEvents() {
+    const saved = localStorage.getItem('events');
+    if (saved) {
+        try {
+            return JSON.parse(saved);
+        } catch (e) {
+            return getDefaultEvents();
+        }
+    }
+    return getDefaultEvents();
+}
+
+function saveEvents() {
+    localStorage.setItem('events', JSON.stringify(events));
+}
+
+function getDefaultEvents() {
+    return [
+        {
+            id: 1,
+            title: 'Норникель AI SCIENCE HACK',
+            org: 'PHYSTECH GENESIS',
+            badge: 'hackathon',
+            badgeLabel: '🔥 Хакатон',
+            format: 'Онлайн',
+            prize: '1 500 000 ₽',
+            deadline: '2026-06-30',
+            categories: ['hackathon', 'student', 'online'],
+            desc: 'Создай AI-решение для горнодобывающей отрасли. Команды до 5 человек.',
+            link: 'https://nornickel-ai-hackathon.ru/'
+        },
+        {
+            id: 2,
+            title: 'РОБОЗОН',
+            org: 'OZON Tech',
+            badge: 'hackathon',
+            badgeLabel: '🤖 Хакатон',
+            format: 'Онлайн',
+            prize: 'Гранты и стажировки',
+            deadline: '2026-07-11',
+            categories: ['hackathon', 'school', 'online'],
+            desc: 'Робототехника и автоматизация для школьников и студентов.',
+            link: 'https://www.xn--80aa3anexr8c.xn--p1acf/tpost/dj4b63imi1-robozon'
+        },
+        {
+            id: 3,
+            title: 'VSFI 2026',
+            org: 'Koibasta',
+            badge: 'hackathon',
+            badgeLabel: '💻 Хакатон',
+            format: 'Офлайн (Самара)',
+            prize: 'Путевки в IT-лагерь',
+            deadline: '2026-07-06',
+            categories: ['hackathon', 'student', 'offline'],
+            desc: 'Выездной хакатон на базе отдыха "Озерки". Интенсив, нетворкинг, призы.',
+            link: 'https://vsfi.org/#features_2'
+        },
+        {
+            id: 4,
+            title: 'AI Battle 2026',
+            org: 'Sber AI',
+            badge: 'hackathon',
+            badgeLabel: '🌍 Международный',
+            format: 'Онлайн',
+            prize: '$10,000',
+            deadline: '2026-07-10',
+            categories: ['hackathon', 'student', 'school', 'online'],
+            desc: 'Международный конкурс по искусственному интеллекту.',
+            link: '#'
+        },
+        {
+            id: 5,
+            title: 'ИТ-Кубок 2026 (Школьная лига)',
+            org: 'Минцифры РФ',
+            badge: 'school',
+            badgeLabel: '🏆 Конкурс',
+            format: 'Офлайн (Казань)',
+            prize: 'Путёвки в Артек',
+            deadline: '2026-07-05',
+            categories: ['school', 'offline'],
+            desc: 'Всероссийский конкурс по информационным технологиям для 8-11 классов.',
+            link: '#'
+        },
+        {
+            id: 6,
+            title: 'DevOps Meetup & Career',
+            org: 'VK Cloud',
+            badge: 'study',
+            badgeLabel: '💬 Митап',
+            format: 'Онлайн',
+            prize: 'Бесплатно',
+            deadline: '2026-06-25',
+            categories: ['student', 'online'],
+            desc: 'Встреча с экспертами VK. Вакансии, стажировки, кейсы.',
+            link: '#'
+        }
+    ];
+}
+
+let events = loadEvents();
+
+// ============================================================
+// 2. ПЕРЕМЕННЫЕ СОСТОЯНИЯ
+// ============================================================
+let editMode = false;
+let editingId = null;
+const PASSWORD = 'admin123';
+let userName = '';
+
+// ============================================================
+// 3. РАБОТА С ИМЕНЕМ ПОЛЬЗОВАТЕЛЯ
+// ============================================================
+function getUserName() {
+    const saved = localStorage.getItem('userName');
+    if (saved) return saved;
+    return null;
+}
+
+function setUserName(name) {
+    userName = name.trim();
+    localStorage.setItem('userName', userName);
+    updateUIWithName();
+}
+
+function updateUIWithName() {
+    const display = document.getElementById('userNameDisplay');
+    const greeting = document.getElementById('greetingText');
+    const subtext = document.getElementById('greetingSubtext');
+    
+    if (userName) {
+        display.textContent = userName;
+        greeting.textContent = `🚀 Привет, ${userName}!`;
+        subtext.textContent = `Хакатоны, стажировки, конкурсы — всё в одном окне для тебя`;
+    } else {
+        display.textContent = 'Студент • 3 курс';
+        greeting.textContent = '🚀 Твой агрегатор возможностей';
+        subtext.textContent = 'Хакатоны, стажировки, конкурсы — всё в одном окне';
+    }
+}
+
+// ============================================================
+// 4. ПРИВЕТСТВЕННАЯ МОДАЛКА
+// ============================================================
+function showWelcomeModal() {
+    const modal = document.getElementById('welcomeModal');
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => {
+        document.getElementById('userNameInput').focus();
+    }, 300);
+}
+
+function hideWelcomeModal() {
+    const modal = document.getElementById('welcomeModal');
+    modal.classList.remove('active');
+    document.body.style.overflow = 'auto';
+}
+
+document.getElementById('startBtn').addEventListener('click', function() {
+    const input = document.getElementById('userNameInput');
+    const name = input.value.trim();
+    if (name === '') {
+        input.style.borderColor = '#ef4444';
+        input.placeholder = '⚠️ Пожалуйста, введите имя!';
+        setTimeout(() => {
+            input.style.borderColor = 'var(--border)';
+            input.placeholder = 'Введите ваше имя...';
+        }, 2000);
+        return;
+    }
+    setUserName(name);
+    hideWelcomeModal();
+});
+
+document.getElementById('userNameInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+        document.getElementById('startBtn').click();
+    }
+});
+
+document.getElementById('changeNameBtn').addEventListener('click', function() {
+    const newName = prompt('✏️ Введите ваше новое имя:', userName || '');
+    if (newName !== null && newName.trim() !== '') {
+        setUserName(newName.trim());
+        alert('✅ Имя успешно изменено!');
+    } else if (newName !== null && newName.trim() === '') {
+        alert('❌ Имя не может быть пустым!');
+    }
+});
+
+// ============================================================
+// 5. РЕНДЕР
+// ============================================================
+const grid = document.getElementById('eventGrid');
+const modalOverlay = document.getElementById('modalOverlay');
+const editModalOverlay = document.getElementById('editModalOverlay');
+
+function getBadgeClass(type) {
+    const map = { hackathon:'hack', study:'study', school:'school' };
+    return map[type] || '';
+}
+
+function formatDate(dateStr) {
+    const d = new Date(dateStr);
+    if (isNaN(d)) return 'Дата не указана';
+    return d.toLocaleDateString('ru-RU', { day:'numeric', month:'long', year:'numeric' });
+}
+
+function daysUntil(dateStr) {
+    const now = new Date(); now.setHours(0,0,0,0);
+    const d = new Date(dateStr);
+    if (isNaN(d)) return Infinity;
+    return Math.ceil((d - now) / (1000*60*60*24));
+}
+
+function renderCards(filter = 'all') {
+    grid.innerHTML = '';
+    let visible = 0, urgent = 0;
+    let nearest = Infinity;
+
+    events.forEach(ev => {
+        const match = filter === 'all' || ev.categories.includes(filter);
+        if (!match) return;
+        visible++;
+        const diff = daysUntil(ev.deadline);
+        if (diff >= 0 && diff < 7) urgent++;
+        if (diff >= 0 && diff < nearest) nearest = diff;
+
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.dataset.id = ev.id;
+
+        const badgeClass = getBadgeClass(ev.badge);
+        const urgentHtml = (diff >= 0 && diff < 7) ? `<span class="urgent-badge">⏰ ${diff} дн.</span>` : '';
+
+        let actionButtons = `<button class="btn-link" data-id="${ev.id}">Подробнее →</button>`;
+        if (editMode) {
+            actionButtons = `
+                <button class="btn-link" data-id="${ev.id}">Подробнее →</button>
+                <button class="btn-edit" data-id="${ev.id}">✎</button>
+                <button class="btn-delete" data-id="${ev.id}">✕</button>
+            `;
+        }
+
+        card.innerHTML = `
+            <span class="card-badge ${badgeClass}">${ev.badgeLabel}</span>
+            <h3>${ev.title}</h3>
+            <div class="org">🔹 ${ev.org}</div>
+            <div class="meta">
+                <span><i class="fas ${ev.format.includes('Онлайн') ? 'fa-wifi' : 'fa-map-marker-alt'}"></i> ${ev.format}</span>
+                <span><i class="fas fa-trophy"></i> ${ev.prize}</span>
+            </div>
+            <div class="deadline">
+                <i class="fas fa-hourglass-end"></i> Дедлайн: ${formatDate(ev.deadline)} ${urgentHtml}
+            </div>
+            <div style="display:flex; gap:8px; margin-top:8px;">
+                ${actionButtons}
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+
+    document.getElementById('totalCount').textContent = events.length;
+    document.getElementById('urgentCount').textContent = urgent;
+    document.getElementById('visibleCount').textContent = visible;
+
+    const nearestSpan = document.getElementById('nearestDeadline');
+    if (nearest < 30 && nearest >= 0) nearestSpan.textContent = `через ${nearest} дн.`;
+    else if (nearest === Infinity) nearestSpan.textContent = '—';
+    else nearestSpan.textContent = '> 30 дн.';
+
+    document.querySelectorAll('.card .btn-link').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            openModal(parseInt(this.dataset.id));
+        });
+    });
+
+    document.querySelectorAll('.card .btn-delete').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const id = parseInt(this.dataset.id);
+            if (confirm('🗑️ Удалить это событие?')) {
+                events = events.filter(ev => ev.id !== id);
+                saveEvents();
+                renderCards(document.querySelector('.filter-btn.active').dataset.filter);
+            }
+        });
+    });
+
+    document.querySelectorAll('.card .btn-edit').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            openEditModal(parseInt(this.dataset.id));
+        });
+    });
+
+    document.querySelectorAll('.card:not(.hidden)').forEach(card => {
+        card.addEventListener('click', function() {
+            openModal(parseInt(this.dataset.id));
+        });
+    });
+
+    document.querySelector('.container').classList.toggle('edit-mode', editMode);
+}
+
+// ============================================================
+// 6. МОДАЛКА ПРОСМОТРА
+// ============================================================
+function openModal(id) {
+    const ev = events.find(e => e.id === id);
+    if (!ev) return;
+    document.getElementById('modalTitle').textContent = ev.title;
+    document.getElementById('modalOrg').textContent = '🔹 ' + ev.org;
+    document.getElementById('modalFormat').innerHTML = `<i class="fas ${ev.format.includes('Онлайн') ? 'fa-wifi' : 'fa-map-marker-alt'}"></i> ${ev.format}`;
+    document.getElementById('modalPrize').innerHTML = `<i class="fas fa-trophy"></i> ${ev.prize}`;
+    document.getElementById('modalDeadline').innerHTML = `<i class="fas fa-hourglass-end"></i> Дедлайн: ${formatDate(ev.deadline)}`;
+    document.getElementById('modalDesc').textContent = ev.desc;
+    document.getElementById('modalLink').href = ev.link;
+    modalOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+    modalOverlay.classList.remove('active');
+    document.body.style.overflow = 'auto';
+}
+
+document.getElementById('modalClose').addEventListener('click', closeModal);
+modalOverlay.addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+});
+
+// ============================================================
+// 7. МОДАЛКА РЕДАКТИРОВАНИЯ
+// ============================================================
+function openEditModal(id) {
+    const ev = events.find(e => e.id === id);
+    if (!ev) return;
+    editingId = id;
+    document.getElementById('editTitle').value = ev.title;
+    document.getElementById('editOrg').value = ev.org;
+    document.getElementById('editFormat').value = ev.format;
+    document.getElementById('editPrize').value = ev.prize;
+    document.getElementById('editDeadline').value = ev.deadline;
+    document.getElementById('editDesc').value = ev.desc;
+    document.getElementById('editLink').value = ev.link;
+    editModalOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeEditModal() {
+    editModalOverlay.classList.remove('active');
+    document.body.style.overflow = 'auto';
+    editingId = null;
+}
+
+document.getElementById('editModalClose').addEventListener('click', closeEditModal);
+editModalOverlay.addEventListener('click', function(e) {
+    if (e.target === this) closeEditModal();
+});
+
+document.getElementById('saveEditBtn').addEventListener('click', function() {
+    if (editingId === null) return;
+    const ev = events.find(e => e.id === editingId);
+    if (!ev) return;
+    ev.title = document.getElementById('editTitle').value || ev.title;
+    ev.org = document.getElementById('editOrg').value || ev.org;
+    ev.format = document.getElementById('editFormat').value || ev.format;
+    ev.prize = document.getElementById('editPrize').value || ev.prize;
+    ev.deadline = document.getElementById('editDeadline').value || ev.deadline;
+    ev.desc = document.getElementById('editDesc').value || ev.desc;
+    ev.link = document.getElementById('editLink').value || ev.link;
+    saveEvents();
+    closeEditModal();
+    renderCards(document.querySelector('.filter-btn.active').dataset.filter);
+    alert('✅ Событие обновлено!');
+});
+
+// ============================================================
+// 8. РЕЖИМ РЕДАКТИРОВАНИЯ
+// ============================================================
+const editModeBtn = document.getElementById('editModeBtn');
+
+editModeBtn.addEventListener('click', function() {
+    if (editMode) {
+        editMode = false;
+        this.textContent = '🔒 Редактировать';
+        this.classList.remove('active');
+        renderCards(document.querySelector('.filter-btn.active').dataset.filter);
+        return;
+    }
+
+    const password = prompt('🔑 Введите пароль для редактирования:');
+    if (password === PASSWORD) {
+        editMode = true;
+        this.textContent = '🔓 Выйти из режима';
+        this.classList.add('active');
+        renderCards(document.querySelector('.filter-btn.active').dataset.filter);
+        alert('✅ Режим редактирования активирован!');
+    } else if (password !== null) {
+        alert('❌ Неверный пароль!');
+    }
+});
+
+// ============================================================
+// 9. ФИЛЬТРЫ
+// ============================================================
+const filterButtons = document.querySelectorAll('.filter-btn');
+const savedFilter = localStorage.getItem('selectedFilter') || 'all';
+
+filterButtons.forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.filter === savedFilter);
+    btn.addEventListener('click', function() {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const filter = this.dataset.filter;
+        localStorage.setItem('selectedFilter', filter);
+        renderCards(filter);
+    });
+});
+
+// ============================================================
+// 10. ТЁМНАЯ ТЕМА
+// ============================================================
+const themeToggle = document.getElementById('themeToggle');
+const currentTheme = localStorage.getItem('theme') || 'light';
+document.documentElement.setAttribute('data-theme', currentTheme);
+themeToggle.innerHTML = currentTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+
+themeToggle.addEventListener('click', function() {
+    const current = document.documentElement.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    this.innerHTML = next === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+});
+
+// ============================================================
+// 11. ДОБАВЛЕНИЕ СОБЫТИЯ
+// ============================================================
+document.getElementById('addEventBtn').addEventListener('click', function() {
+    if (!editMode) {
+        alert('⚠️ Включите режим редактирования (кнопка "Редактировать")!');
+        return;
+    }
+    const title = prompt('Название события:');
+    if (!title) return;
+    const org = prompt('Организатор:');
+    const deadline = prompt('Дедлайн (ГГГГ-ММ-ДД):');
+    const format = prompt('Формат (Онлайн / Офлайн):');
+    const categories = prompt('Категории через запятую (hackathon,student,school,online,offline):').split(',').map(s => s.trim());
+    const prize = prompt('Призовой фонд:');
+    const desc = prompt('Краткое описание:');
+    const link = prompt('Ссылка:');
+
+    const newEvent = {
+        id: Date.now(),
+        title,
+        org,
+        badge: categories.includes('hackathon') ? 'hackathon' : categories.includes('school') ? 'school' : 'study',
+        badgeLabel: '🔥 Новое',
+        format: format || 'Онлайн',
+        prize: prize || 'Не указан',
+        deadline: deadline || '2026-12-31',
+        categories,
+        desc: desc || 'Мероприятие добавлено вручную.',
+        link: link || '#'
+    };
+    events.push(newEvent);
+    saveEvents();
+    renderCards(document.querySelector('.filter-btn.active').dataset.filter);
+    alert('✅ Событие добавлено!');
+});
+
+// ============================================================
+// 12. ЗАПУСК
+// ============================================================
+const savedName = getUserName();
+if (savedName) {
+    userName = savedName;
+    updateUIWithName();
+    renderCards(savedFilter);
+    setTimeout(() => {
+        alert(`👋 С возвращением, ${userName}!`);
+    }, 300);
+} else {
+    renderCards(savedFilter);
+    setTimeout(() => {
+        showWelcomeModal();
+    }, 300);
+}
+</script>
+
+</body>
+</html>
